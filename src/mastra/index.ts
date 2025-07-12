@@ -1,19 +1,22 @@
+import { Mastra } from "@mastra/core";
+import { candidateWorkflow} from "./workflows/candidateInfo";
 
-import { Mastra } from '@mastra/core/mastra';
-import { PinoLogger } from '@mastra/loggers';
-import { LibSQLStore } from '@mastra/libsql';
-import { weatherWorkflow } from './workflows/weather-workflow';
-import { weatherAgent } from './agents/weather-agent';
-
-export const mastra = new Mastra({
-  workflows: { weatherWorkflow },
-  agents: { weatherAgent },
-  storage: new LibSQLStore({
-    // stores telemetry, evals, ... into memory storage, if it needs to persist, change to file:../mastra.db
-    url: ":memory:",
-  }),
-  logger: new PinoLogger({
-    name: 'Mastra',
-    level: 'info',
-  }),
+const mastra = new Mastra({
+    workflows: {
+        candidateWorkflow
+    }
 });
+
+(async () => {
+    const run = await mastra.getWorkflow("candidateWorkflow").createRunAsync();
+    console.log("Run", run);
+    const runResult = await run.start({
+        inputData: {
+            resumeText: "simulated resume text",
+        }
+        
+    })
+    console.log("Run Result", runResult);
+})();
+
+candidateWorkflow.commit();
