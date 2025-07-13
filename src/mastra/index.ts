@@ -18,5 +18,3 @@ const mastra = new Mastra({
     })
     console.log("Run Result", runResult);
 })();
-
-candidateWorkflow.commit();
